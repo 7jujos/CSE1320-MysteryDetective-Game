@@ -181,8 +181,6 @@ static const char *NERVOUS_LINES[] = {
 static const char *DIFFICULTY_NAMES[] = { "", "Easy", "Normal", "Hard" };
 static const int   DIFFICULTY_INVESTIGATIONS[] = { 0, 12, 8, 6 };
 
-/* -------------------------- input validation ------------------------- */
-
 /* Reads one line safely. Rejects lines that are too long.
    Exits cleanly if input ends (Ctrl+D / Ctrl+Z). */
 static int read_line(char *buf, size_t size)
@@ -356,7 +354,6 @@ static const char *status_tag(Status s)
     }
 }
 
-/* ------------------------------- methods ----------------------------- */
 
 static int game_interview(Game *g, int s)
 {
@@ -548,7 +545,6 @@ static void game_show_notebook(const Game *g)
     printf("==============================================================\n");
 }
 
-/* "Constructor": sets up a new random case and attaches the methods. */
 static void game_init(Game *g, const char *detective, Difficulty d)
 {
     memset(g, 0, sizeof *g);
@@ -584,8 +580,6 @@ static void game_init(Game *g, const char *detective, Difficulty d)
     g->score         = game_score;
     g->show_notebook = game_show_notebook;
 }
-
-/* ------------------------------ file I/O ----------------------------- */
 
 static void save_record(const Game *g)
 {
@@ -654,8 +648,6 @@ static void view_records(void)
     if (best > 0) printf(" High score: %d by %s\n", best, best_name);
 }
 
-/* ------------------------------ screens ------------------------------ */
-
 static void print_title(void)
 {
     printf("\n");
@@ -699,7 +691,6 @@ static void print_intro(const Game *g)
     printf(" Detective %s, you have %d investigations (%s).\n",
            g->detective, g->investigations_max, DIFFICULTY_NAMES[g->difficulty]);
 #ifdef DEBUG_ANSWER
-    /* Testing aid: build with -DDEBUG_ANSWER to see the solution. */
     printf(" [DEBUG] Answer: %d %d %d\n",
            g->mystery.culprit + 1, g->mystery.location + 1, g->mystery.item + 1);
 #endif
