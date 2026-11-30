@@ -1,13 +1,6 @@
 /*
- * ============================================================
  *  THE MYSTERY DETECTIVE
- *  CSE Group Project - a text-based mystery game in C
- * ============================================================
- *
- *  Build:  gcc -Wall -Wextra -std=c99 -o detective mystery_detective.c
- *  Run:    ./detective          (Windows: detective.exe)
- *  Test:   add -DDEBUG_ANSWER to the gcc line to print the solution
- *          at the start of each case (for testing only).
+ *  Text-based mystery game
  *
  *  How the game works
  *  ------------------
@@ -46,8 +39,6 @@
 #include <ctype.h>
 #include <time.h>
 
-/* ----------------------------- constants ----------------------------- */
-
 #define NUM_SUSPECTS     6
 #define NUM_LOCATIONS    6
 #define NUM_ITEMS        6
@@ -57,8 +48,6 @@
 #define NAME_LEN         32
 #define LINE_LEN         128
 #define HISTORY_FILE     "detective_records.txt"
-
-/* ------------------------ user-defined data types -------------------- */
 
 typedef enum { UNKNOWN, CLEARED, CONFIRMED } Status;
 typedef enum { ALIBI_UNCHECKED, ALIBI_VERIFIED, ALIBI_NONE } Alibi;
@@ -75,12 +64,12 @@ typedef struct {
 
 typedef struct {
     const char *name;
-    const char *crime_scene_clue;  /* shown if this is where it happened */
+    const char *crime_scene_clue;  
 } Location;
 
 typedef struct {
     const char *name;
-    const char *used_clue;         /* shown if this is the object used */
+    const char *used_clue;        
 } Item;
 
 typedef struct {
@@ -93,7 +82,7 @@ typedef struct {
     int culprit;
     int location;
     int item;
-    int red_herring;               /* an innocent suspect with no alibi */
+    int red_herring;              
     int story;
     int case_number;
     TraitType trait_order[NUM_TRAITS];
@@ -110,7 +99,7 @@ typedef struct {
     int    trait_known[NUM_TRAITS];
 } Notebook;
 
-/* One line in the saved records file. */
+
 typedef struct {
     char name[NAME_LEN];
     char date[20];
@@ -122,7 +111,7 @@ typedef struct {
     int  accusations;
 } CaseRecord;
 
-/* The "class": data fields plus methods (function pointers). */
+
 typedef struct Game Game;
 struct Game {
     char       detective[NAME_LEN];
@@ -135,7 +124,7 @@ struct Game {
     int        solved;
     int        finished;
 
-    /* methods */
+   
     int  (*interview)(Game *self, int suspect);
     int  (*search)(Game *self, int location);
     int  (*examine)(Game *self, int item);
@@ -144,8 +133,6 @@ struct Game {
     int  (*score)(const Game *self);
     void (*show_notebook)(const Game *self);
 };
-
-/* ------------------------------ game data ---------------------------- */
 
 /* Every suspect has a unique combination of the three traits,
    so forensic clues can always narrow the field down. */
